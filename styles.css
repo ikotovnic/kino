@@ -1,0 +1,411 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #000;
+  transition: opacity 0.5s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loader-bar {
+  width: min(280px, 60vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+#loader-fill {
+  width: 0%;
+  height: 100%;
+  background: #fff;
+  transition: width 0.15s ease-out;
+}
+
+#loader-text {
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* Scroll sequence */
+.scroll-sequence {
+  position: relative;
+  height: 400vh;
+}
+
+.sequence-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+#sequence-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sequence-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 12, 12, 0.9);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.sequence-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0 4vw 3vh;
+  pointer-events: none;
+}
+
+.sequence-title-img {
+  width: 78vw;
+  height: auto;
+  will-change: transform, filter, opacity;
+}
+
+.sequence-subtitle-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  transform: translateX(-50%);
+  width: min(680px, 85vw);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sequence-subtitle {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 5vw, 80px);
+  line-height: 0.8;
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  will-change: transform, filter, opacity;
+}
+
+/* Artist block */
+.artist-section {
+  background: #000;
+  padding: 8vh 0;
+}
+
+.artist-frame {
+  position: relative;
+  width: min(1600px, 94%);
+  margin: 0 auto;
+  aspect-ratio: 1600 / 1000;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* Static Figma-derived layout positions. JS never touches these —
+   it only animates the nested .artist-layer transform (parallax/depth). */
+.artist-pos {
+  position: absolute;
+}
+
+.artist-pos--bg {
+  inset: 0;
+  z-index: 0;
+}
+
+.artist-pos--sun {
+  left: 69.625cqw;
+  top: 6.1875cqw;
+  width: 18.3125cqw;
+  height: 16.9375cqw;
+  z-index: 1;
+}
+
+.artist-pos--name1 {
+  left: 78.75cqw;
+  top: 40.6875cqw;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.artist-pos--desc {
+  left: 14cqw;
+  top: 15.75cqw;
+  width: 24.75cqw;
+  z-index: 3;
+}
+
+.artist-pos--ellipse1 {
+  left: 50%;
+  top: 50%;
+  width: 33.4375cqw;
+  height: 33.4375cqw;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.artist-pos--ellipse2 {
+  left: 50%;
+  top: 50%;
+  width: 64.4375cqw;
+  height: 64.4375cqw;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.artist-pos--photo {
+  left: 33.875cqw;
+  top: 8.25cqw;
+  width: 44.9375cqw;
+  height: 57.5625cqw;
+  z-index: 6;
+}
+
+.artist-pos--name2 {
+  left: 66.84375cqw;
+  top: 49.1875cqw;
+  transform: translateX(-50%);
+  z-index: 7;
+}
+
+.artist-layer {
+  will-change: transform;
+}
+
+.artist-pos--bg .artist-layer {
+  position: absolute;
+  inset: -3cqw 0;
+}
+
+.artist-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-pos--sun .artist-layer {
+  width: 100%;
+  height: 100%;
+}
+
+.artist-sun-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0.21;
+}
+
+.artist-pos--ellipse1 .artist-layer,
+.artist-pos--ellipse2 .artist-layer {
+  width: 100%;
+  height: 100%;
+}
+
+/* Pulse lives on a child of .artist-layer (not the layer itself) so its
+   animated transform never fights with the JS-driven parallax transform. */
+.artist-ellipse {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+  animation: ellipse-pulse 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.artist-ellipse--2 {
+  animation-delay: 0.1s;
+}
+
+/* Mirrors the "Группа крови" beat: grow-shrink, short pause, grow-shrink, long pause. */
+@keyframes ellipse-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  15% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  30%,
+  40% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  55% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+  70%,
+  100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+}
+
+.artist-pos--photo .artist-layer {
+  width: 100%;
+  height: 100%;
+}
+
+.artist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-name {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 900;
+  font-size: 8.75cqw;
+  line-height: 0.75;
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.artist-desc {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 3.125cqw;
+  line-height: 0.95;
+  color: #fff;
+}
+
+.artist-desc b {
+  font-weight: 900;
+}
+
+@media (max-width: 820px) {
+  .artist-frame {
+    width: 100%;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .artist-pos {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .artist-pos--bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .artist-pos--bg .artist-layer {
+    position: absolute;
+    inset: -4vw 0;
+  }
+
+  .artist-pos--sun {
+    position: absolute;
+    top: 4vw;
+    right: 6vw;
+    width: 26vw;
+    height: 24vw;
+    z-index: 1;
+  }
+
+  .artist-pos--ellipse1 {
+    position: absolute;
+    left: 50%;
+    top: 32vh;
+    width: 70vw;
+    height: 70vw;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  .artist-pos--ellipse2 {
+    position: absolute;
+    left: 50%;
+    top: 32vh;
+    width: 130vw;
+    height: 130vw;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  .artist-pos--photo {
+    order: 1;
+    aspect-ratio: 719 / 921;
+    max-width: 420px;
+    margin: 0 auto;
+    padding-top: 6vh;
+  }
+
+  .artist-pos--desc {
+    order: 2;
+    padding: 4vh 6vw 0;
+  }
+
+  .artist-pos--name1 {
+    order: 3;
+    padding: 3vh 6vw 0;
+  }
+
+  .artist-pos--name2 {
+    order: 4;
+    padding: 0 6vw 6vh;
+  }
+
+  .artist-name {
+    font-size: clamp(32px, 13vw, 64px);
+  }
+
+  .artist-desc {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+}

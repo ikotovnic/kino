@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kino — промо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="loader">
+    <div id="loader-bar"><div id="loader-fill"></div></div>
+    <div id="loader-text">0%</div>
+  </div>
+
+  <section class="scroll-sequence" id="sequence-section">
+    <div class="sequence-sticky">
+      <canvas id="sequence-canvas"></canvas>
+      <div class="sequence-overlay" id="sequence-overlay"></div>
+      <div class="sequence-content">
+        <img id="sequence-title" class="sequence-title-img" src="imgs/title1.svg" alt="КИНО снова вместе!">
+      </div>
+      <div class="sequence-subtitle-wrap">
+        <p id="sequence-subtitle" class="sequence-subtitle">Эпоха, которая не закончится</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="artist-section">
+    <div class="artist-frame" id="artist-frame">
+      <div class="artist-pos artist-pos--bg">
+        <div class="artist-layer" data-speed="0.14">
+          <img class="artist-bg-img" src="imgs/bg1.jpg" alt="">
+        </div>
+      </div>
+
+      <div class="artist-pos artist-pos--sun">
+        <div class="artist-layer" data-speed="0.08">
+          <img class="artist-sun-img" src="imgs/sun.png" alt="">
+        </div>
+      </div>
+
+      <div class="artist-pos artist-pos--name1">
+        <h2 class="artist-layer artist-name" data-speed="0.27">Юрий</h2>
+      </div>
+
+      <div class="artist-pos artist-pos--desc">
+        <p class="artist-layer artist-desc" data-speed="0.34">Музыканты <b>КИНО</b> снова играют вместе на одной сцене</p>
+      </div>
+
+      <div class="artist-pos artist-pos--ellipse1">
+        <div class="artist-layer" data-speed="0.16">
+          <div class="artist-ellipse artist-ellipse--1"></div>
+        </div>
+      </div>
+
+      <div class="artist-pos artist-pos--ellipse2">
+        <div class="artist-layer" data-speed="0.11">
+          <div class="artist-ellipse artist-ellipse--2"></div>
+        </div>
+      </div>
+
+      <div class="artist-pos artist-pos--photo">
+        <div class="artist-layer artist-photo" id="artist-photo" data-speed="0.2">
+          <img src="imgs/artist_1.png" alt="Юрий Каспарян">
+        </div>
+      </div>
+
+      <div class="artist-pos artist-pos--name2">
+        <h2 class="artist-layer artist-name" data-speed="0.29">Каспарян</h2>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
